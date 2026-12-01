@@ -17,6 +17,7 @@ Patch0:		apcu-5.1.28-php86.patch
 Source1:	apcu.ini
 Source2:        %{modname}-panel.conf
 Source3:        %{modname}.conf.php
+Source4:	php-apcu.sysusers
 BuildRequires:	autoconf
 BuildRequires:	automake
 BuildRequires:	slibtool
@@ -78,6 +79,7 @@ install -d %{buildroot}%{_libdir}/php/extensions
 install -d %{buildroot}%{_sysconfdir}/php.d
 install -d %{buildroot}/var/www/%{name}
 install -d %{buildroot}/var/lib/php-apc
+install -Dpm 644 %{SOURCE4} %{buildroot}%{_sysusersdir}/php-apcu.conf
 
 install -m0644 %{inifile} %{buildroot}%{_sysconfdir}/php.d/%{inifile}
 
@@ -111,6 +113,7 @@ fi
 %attr(0644,root,root) %config(noreplace) %{_sysconfdir}/php.d/%{inifile}
 %attr(0755,root,root) %{_libdir}/php/extensions/apcu.so
 %attr(0755,apache,apache) /var/lib/php-apc
+%{_sysusersdir}/php-apcu.conf
 
 %files panel
 # Need to restrict access, as it contains a clear password
