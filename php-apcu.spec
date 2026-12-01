@@ -13,12 +13,12 @@ Group:		Development/PHP
 License:	PHP License
 Url:		https://pecl.php.net/package/APCu
 Source0:	http://pecl.php.net/get/%{modname}-%{version}.tgz
+Patch0:		apcu-5.1.28-php86.patch
 Source1:	apcu.ini
 Source2:        %{modname}-panel.conf
 Source3:        %{modname}.conf.php
 BuildRequires:	autoconf
 BuildRequires:	automake
-BuildRequires:	libtool-base
 BuildRequires:	slibtool
 BuildRequires:	make
 BuildRequires:  php-devel >= 3:5.2.0
@@ -60,6 +60,7 @@ http://localhost/%{name}/
 
 %prep
 %setup -qn %{modname}-%{version}
+%patch 0 -p1
 
 cp %{SOURCE1} %{inifile}
 
@@ -69,8 +70,8 @@ cp %{SOURCE1} %{inifile}
 phpize
 
 %configure \
-	--enable-%{modname}=shared,%{_prefix} 
-%make
+	--enable-%{modname}=shared,%{_prefix}
+%make_build LIBTOOL=slibtool
 
 %install
 install -d %{buildroot}%{_libdir}/php/extensions
